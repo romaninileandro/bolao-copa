@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolão da Copa - Brasil</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+</head>
+<body>
+    <header>
+        <h1>⚽ Bolão Copa 2026 🇧🇷</h1>
+        <p>Insira seu palpite e concorra a um voucher de desconto!</p>
+    </header>
+
+    <main class="container">
+        <section id="user-info">
+            <h3>Seus Dados</h3>
+            <input type="text" id="client-name" placeholder="Seu Nome Completo" required>
+            <input type="phone" id="client-phone" placeholder="Seu Telefone" required>
+        </section>
+
+        <section id="games-section">
+            <h2>Jogos Disponíveis</h2>
+            <div id="games-list">
+                <p>Carregando jogos...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        // Inicializa a listagem de jogos para o cliente
+        window.onload = listarJogosCliente;
+    </script>
+</body>
+</html>

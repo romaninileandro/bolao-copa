@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Administrador - Bolão</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Gerenciador do Bolão (Admin)</h1>
+    </header>
+
+    <main class="container">
+        <section class="form-section">
+            <h2>Adicionar Novo Jogo</h2>
+            <form id="game-form" onsubmit="salvarJogo(event)">
+                <input type="text" id="adversario" placeholder="Adversário do Brasil (Ex: França)" required>
+                <label for="data-limite">Data e Hora Limite para Apostar:</label>
+                <input type="datetime-local" id="data-limite" required>
+                <button type="submit">Cadastrar Jogo</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Jogos Cadastrados e Resultados</h2>
+            <div id="admin-games-list"></div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        window.onload = listarJogosAdmin;
+    </script>
+</body>
+</html>
